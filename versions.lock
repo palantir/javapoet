@@ -28,9 +28,9 @@ com.google.truth:truth:1.4.5 (1 constraints: 1d1219fb)
 
 junit:junit:4.13.2 (4 constraints: c8327933)
 
-net.bytebuddy:byte-buddy:1.18.3 (2 constraints: 9c16b43e)
+net.bytebuddy:byte-buddy:1.18.17 (2 constraints: ce167f55)
 
-net.bytebuddy:byte-buddy-agent:1.17.7 (1 constraints: 4a0b4ede)
+net.bytebuddy:byte-buddy-agent:1.18.17 (1 constraints: 7c0bc7e9)
 
 org.apiguardian:apiguardian-api:1.1.2 (7 constraints: cc761de9)
 
@@ -58,9 +58,7 @@ org.junit.platform:junit-platform-launcher:6.1.3 (1 constraints: 0c050f36)
 
 org.junit.vintage:junit-vintage-engine:6.1.3 (1 constraints: 0c050f36)
 
-org.mockito:mockito-core:5.24.0 (1 constraints: 3d05513b)
-
-org.objenesis:objenesis:3.3 (1 constraints: b20a14bd)
+org.mockito:mockito-core:5.25.0 (1 constraints: 3e05543b)
 
 org.opentest4j:opentest4j:1.3.0 (2 constraints: cf209249)
 
