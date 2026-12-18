@@ -15,7 +15,6 @@
  */
 package com.palantir.javapoet;
 
-import static com.palantir.javapoet.Util.characterLiteralWithoutSingleQuotes;
 import static com.palantir.javapoet.Util.checkArgument;
 import static com.palantir.javapoet.Util.checkNotNull;
 
@@ -260,7 +259,7 @@ public final class AnnotationSpec {
                 return addMember(memberName, "$LL", longValue);
             }
             if (value instanceof Character charValue) {
-                return addMember(memberName, "'$L'", characterLiteralWithoutSingleQuotes(charValue));
+                return addMember(memberName, "$C", charValue);
             }
             return addMember(memberName, "$L", value);
         }

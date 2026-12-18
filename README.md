@@ -286,6 +286,15 @@ public final class HelloWorld {
 }
 ```
 
+## $C for Characters
+
+Use **`$C`** with a `char` or `Character` to include the single quotes and escape special characters.
+For example, this statement generates `char separator = '\n';`:
+
+```java
+methodBuilder.addStatement("char separator = $C", '\n');
+```
+
 ## $T for Types
 
 We Java programmers love our types: they make our code easier to understand. And JavaPoet is on

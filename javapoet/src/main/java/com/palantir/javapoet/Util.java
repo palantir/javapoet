@@ -110,6 +110,14 @@ final class Util {
         };
     }
 
+    static String characterLiteralWithSingleQuotes(char value) {
+        // CodeWriter splits on Unicode line breaks and a lone surrogate cannot be encoded as UTF-8.
+        if (value == 0x2028 || value == 0x2029 || Character.isSurrogate(value)) {
+            return String.format("'\\u%04x'", (int) value);
+        }
+        return "'" + characterLiteralWithoutSingleQuotes(value) + "'";
+    }
+
     /** Returns the string literal representing {@code value}, including wrapping double quotes. */
     static String stringLiteralWithDoubleQuotes(String value, String indent) {
         StringBuilder result = new StringBuilder(value.length() + 2);
