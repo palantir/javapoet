@@ -47,6 +47,7 @@ import javax.lang.model.type.TypeMirror;
  *       for names may be strings (actually any {@linkplain CharSequence character sequence}),
  *       {@linkplain ParameterSpec parameters}, {@linkplain FieldSpec fields}, {@linkplain
  *       MethodSpec methods}, and {@linkplain TypeSpec types}.
+ *   <li>{@code $C} escapes a {@link Character} and emits it as a single-quoted character literal.
  *   <li>{@code $S} escapes the value as a <em>string</em>, wraps it with double quotes, and emits
  *       that. For example, {@code 6" sandwich} is emitted {@code "6\" sandwich"}.
  *   <li>{@code $T} emits a <em>type</em> reference. Types will be imported if possible. Arguments
@@ -358,6 +359,7 @@ public final class CodeBlock {
             switch (c) {
                 case 'N' -> this.args.add(argToName(arg));
                 case 'L' -> this.args.add(argToLiteral(arg));
+                case 'C' -> this.args.add(argToCharacter(arg));
                 case 'S' -> this.args.add(argToString(arg));
                 case 'T' -> this.args.add(argToType(arg));
                 default -> throw new IllegalArgumentException(String.format("invalid format string: '%s'", format));
@@ -385,6 +387,13 @@ public final class CodeBlock {
 
         private Object argToLiteral(Object o) {
             return o;
+        }
+
+        private Character argToCharacter(Object o) {
+            if (o instanceof Character character) {
+                return character;
+            }
+            throw new IllegalArgumentException("expected character but was " + o);
         }
 
         private String argToString(Object o) {

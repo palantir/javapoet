@@ -44,6 +44,44 @@ public final class CodeBlockTest {
     }
 
     @Test
+    public void characterLiterals() {
+        assertThat(CodeBlock.of("$C", 'a').toString()).isEqualTo("'a'");
+        assertThat(CodeBlock.of("$C", 'π').toString()).isEqualTo("'π'");
+        assertThat(CodeBlock.of("$C", '\'').toString()).isEqualTo("'\\''");
+        assertThat(CodeBlock.of("$C", '\\').toString()).isEqualTo("'\\\\'");
+        assertThat(CodeBlock.of("$C", '"').toString()).isEqualTo("'\"'");
+        assertThat(CodeBlock.of("$C", '\n').toString()).isEqualTo("'\\n'");
+        assertThat(CodeBlock.of("$C", '\0').toString()).isEqualTo("'\\u0000'");
+    }
+
+    @Test
+    public void characterLiteralsPreserveUnicodeSeparatorsAndSurrogates() {
+        assertThat(CodeBlock.of("$C", (char) 0x2028).toString()).isEqualTo("'\\u2028'");
+        assertThat(CodeBlock.of("$C", (char) 0x2029).toString()).isEqualTo("'\\u2029'");
+        assertThat(CodeBlock.of("$C", Character.MIN_SURROGATE).toString()).isEqualTo("'\\ud800'");
+    }
+
+    @Test
+    public void indexedAndNamedCharacterLiterals() {
+        assertThat(CodeBlock.of("$1C $1L $1S", 'x').toString()).isEqualTo("'x' x \"x\"");
+        assertThat(CodeBlock.builder()
+                        .addNamed("return $value:C;", Map.of("value", '\t'))
+                        .build()
+                        .toString())
+                .isEqualTo("return '\\t';");
+    }
+
+    @Test
+    public void characterLiteralRequiresACharacter() {
+        assertThatThrownBy(() -> CodeBlock.of("$C", "x"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("expected character but was x");
+        assertThatThrownBy(() -> CodeBlock.of("$C", (Object) null))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("expected character but was null");
+    }
+
+    @Test
     public void isEmpty() {
         assertThat(CodeBlock.builder().isEmpty()).isTrue();
         assertThat(CodeBlock.builder().add("").isEmpty()).isTrue();

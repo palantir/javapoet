@@ -15,6 +15,7 @@
  */
 package com.palantir.javapoet;
 
+import static com.palantir.javapoet.Util.characterLiteralWithSingleQuotes;
 import static com.palantir.javapoet.Util.checkArgument;
 import static com.palantir.javapoet.Util.checkNotNull;
 import static com.palantir.javapoet.Util.checkState;
@@ -282,6 +283,7 @@ final class CodeWriter {
             switch (part) {
                 case "$L" -> emitLiteral(codeBlock.args().get(a++));
                 case "$N" -> emitAndIndent((String) codeBlock.args().get(a++));
+                case "$C" -> emitAndIndent(characterLiteralWithSingleQuotes((Character) codeBlock.args().get(a++)));
                 case "$S" -> {
                     String string = (String) codeBlock.args().get(a++);
                     // Emit null as a literal null: no quotes.
