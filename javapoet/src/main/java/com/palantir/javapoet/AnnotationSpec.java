@@ -140,7 +140,12 @@ public final class AnnotationSpec {
                 }
                 if (value.getClass().isArray()) {
                     for (int i = 0; i < Array.getLength(value); i++) {
-                        builder.addMemberForValue(method.getName(), Array.get(value, i));
+                        Object element = Array.get(value, i);
+                        if (element instanceof Annotation annotationElement) {
+                            builder.addMember(method.getName(), "$L", get(annotationElement));
+                        } else {
+                            builder.addMemberForValue(method.getName(), element);
+                        }
                     }
                     continue;
                 }
