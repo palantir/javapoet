@@ -364,6 +364,38 @@ public final class AnnotationSpecTest {
             """);
     }
 
+    @Retention(RetentionPolicy.RUNTIME)
+    public @interface GeneratedFrom {
+        Parameter parameter();
+
+        Parameter[] parameters();
+
+        @interface Parameter {
+            String name();
+        }
+    }
+
+    @GeneratedFrom(
+            parameter = @GeneratedFrom.Parameter(name = "single"),
+            parameters = {
+                @GeneratedFrom.Parameter(name = "first"),
+                @GeneratedFrom.Parameter(name = "second")
+            })
+    public static final class IsGeneratedFrom {}
+
+    @Test
+    public void reflectAnnotationWithNestedAnnotationArray() {
+        GeneratedFrom annotation = IsGeneratedFrom.class.getAnnotation(GeneratedFrom.class);
+        AnnotationSpec spec = AnnotationSpec.get(annotation);
+        assertThat(spec.toString())
+                .isEqualTo("@com.palantir.javapoet.AnnotationSpecTest.GeneratedFrom("
+                        + "parameter = @com.palantir.javapoet.AnnotationSpecTest.GeneratedFrom.Parameter(name = \"single\"), "
+                        + "parameters = {"
+                        + "@com.palantir.javapoet.AnnotationSpecTest.GeneratedFrom.Parameter(name = \"first\"), "
+                        + "@com.palantir.javapoet.AnnotationSpecTest.GeneratedFrom.Parameter(name = \"second\")"
+                        + "})");
+    }
+
     @Test
     public void disallowsNullMemberName() {
         AnnotationSpec.Builder builder =
